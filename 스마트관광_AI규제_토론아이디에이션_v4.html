@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>스마트관광 AI 규제 토론 아이디에이션 v4 (통합)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --paper: oklch(0.985 0.004 86); --paper-2: oklch(0.955 0.008 86);
+    --ink: oklch(0.245 0.018 260); --ink-soft: oklch(0.43 0.014 260); --ink-faint: oklch(0.61 0.011 260);
+    --line: oklch(0.88 0.009 86);
+    --scope: oklch(0.45 0.12 250); --condition: oklch(0.45 0.11 155); --open: oklch(0.49 0.13 35);
+    --scope-wash: oklch(0.955 0.026 250); --condition-wash: oklch(0.95 0.03 155); --open-wash: oklch(0.955 0.033 35);
+    --danger: oklch(0.48 0.12 24); --safe: oklch(0.43 0.1 145); --warn: oklch(0.52 0.13 72);
+    --gk: oklch(0.45 0.11 155);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:1.05rem;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  .wrap{max-width:830px;margin:0 auto;padding:0 28px}
+  .wide{max-width:1180px;margin:0 auto;padding:0 28px}
+  section{padding:clamp(4rem,9vh,7rem) 0}
+  .topnav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
+  .navwrap{max-width:1180px;margin:0 auto;padding:0.7rem 28px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .navbrand{font-size:0.82rem;font-weight:830;color:var(--ink-soft);letter-spacing:-0.01em}
+  .navlinks{display:flex;gap:0.35rem;flex-shrink:0}
+  .navlinks a{font-size:0.84rem;font-weight:750;text-decoration:none;color:var(--ink-faint);padding:0.4rem 0.9rem;border-radius:999px;transition:background .2s,color .2s}
+  .navlinks a:hover{background:var(--paper-2)}
+  .navlinks a.active{background:var(--ink);color:var(--paper)}
+  @media(max-width:560px){.navbrand{display:none}}
+  .band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{font-size:0.78rem;font-weight:850;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-faint)}
+  h1{font-size:clamp(2.5rem,6.1vw,4.7rem);font-weight:860;letter-spacing:-0.045em;line-height:1.06}
+  h2{font-size:clamp(1.65rem,3.5vw,2.55rem);font-weight:830;letter-spacing:-0.035em;line-height:1.22}
+  h3{font-size:1.22rem;font-weight:830;letter-spacing:-0.025em;line-height:1.3}
+  .lead{font-size:clamp(1.3rem,2.8vw,1.95rem);line-height:1.48;font-weight:680;letter-spacing:-0.025em}
+  .body{margin-top:1rem;color:var(--ink-soft)}
+  .em{font-weight:780;color:var(--ink)}
+
+  .hero{min-height:88vh;display:flex;align-items:center;padding:6rem 0 4rem}
+  .hero .sub{margin-top:1.35rem;font-size:1.12rem;color:var(--ink-soft);max-width:690px}
+  .hero .meta{margin-top:2.2rem;display:flex;gap:0.65rem;flex-wrap:wrap;color:var(--ink-faint);font-size:0.9rem}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-faint);align-self:center}
+
+  .oldnew{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2rem}
+  .note{padding:1.35rem;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+  .note b{display:block;font-weight:830}
+  .note p{margin-top:0.45rem;color:var(--ink-soft);font-size:0.95rem}
+  .note.old{background:oklch(0.965 0.025 60);border-color:transparent}
+  .note.new{background:oklch(0.955 0.026 250);border-color:transparent}
+
+  /* who we are */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:2rem}
+  .who .col{padding:1.6rem 1.5rem;border-radius:16px;border:1px solid var(--line)}
+  .who .col.them{background:var(--paper-2)}
+  .who .col.us{background:var(--condition-wash);border-color:transparent}
+  .who .col .lab{font-size:0.76rem;font-weight:850;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-faint)}
+  .who .col.us .lab{color:var(--gk)}
+  .who .col .nm{margin-top:0.4rem;font-weight:830;font-size:1.15rem;letter-spacing:-0.02em}
+  .who .col.us .nm{color:var(--gk)}
+  .who .col .tx{margin-top:0.7rem;font-size:0.97rem;color:var(--ink-soft);line-height:1.55}
+  .who .col .tx b{color:var(--ink);font-weight:700}
+
+  .position{margin-top:2rem;padding:1.7rem 1.8rem;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+  .position .stance{font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.45;font-weight:800;letter-spacing:-0.025em}
+  .position .stance b{color:var(--scope)}
+  .position-grid{margin-top:1.45rem;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .position-item{padding-top:1rem;border-top:1px solid var(--line)}
+  .position-item b{display:block;font-weight:830}
+  .position-item p{margin-top:0.35rem;color:var(--ink-soft);font-size:0.94rem;line-height:1.55}
+
+  /* 3 nations */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2rem}
+  .nat{padding:1.5rem 1.4rem;border-radius:16px}
+  .nat .fl{font-size:1.45rem}
+  .nat .nm{margin-top:0.35rem;font-weight:830;font-size:1.08rem;letter-spacing:-0.02em}
+  .nat .tilt{margin-top:0.45rem;font-weight:800;font-size:0.95rem}
+  .nat .tx{margin-top:0.55rem;font-size:0.92rem;color:var(--ink-soft);line-height:1.5}
+  .nat.eu{background:var(--scope-wash)} .nat.eu .nm,.nat.eu .tilt{color:var(--scope)}
+  .nat.us{background:var(--open-wash)} .nat.us .nm,.nat.us .tilt{color:var(--open)}
+  .nat.kr{background:var(--condition-wash)} .nat.kr .nm,.nat.kr .tilt{color:var(--condition)}
+
+  .questions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2.5rem}
+  .qcard{border-radius:18px;padding:1.45rem;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:1.05rem}
+  .qcard.scope{background:var(--scope-wash);border-color:transparent}
+  .qcard.condition{background:var(--condition-wash);border-color:transparent}
+  .qcard.open{background:var(--open-wash);border-color:transparent}
+  .qcard .tag{font-size:0.76rem;font-weight:850;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint)}
+  .qcard.scope .tag,.qcard.scope h3{color:var(--scope)}
+  .qcard.condition .tag,.qcard.condition h3{color:var(--condition)}
+  .qcard.open .tag,.qcard.open h3{color:var(--open)}
+  .qcard .one{font-size:1rem;line-height:1.5;font-weight:730;color:var(--ink)}
+  .block{padding-top:1rem;border-top:1px solid color-mix(in oklch, var(--line), transparent 14%)}
+  .block .bt{font-size:0.74rem;font-weight:850;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-faint)}
+  .block p,.block li{margin-top:0.34rem;color:var(--ink-soft);font-size:0.92rem;line-height:1.55}
+  .block.gk{background:color-mix(in oklch, var(--condition-wash), white 30%);margin:0 -0.5rem;padding:0.85rem 0.85rem 0.6rem;border-radius:10px;border-top:none}
+  .block.gk .bt{color:var(--gk)}
+  .block.gk p{color:var(--ink)}
+  .block ul{list-style:none;display:flex;flex-direction:column;gap:0.18rem}
+  .block li::before{content:"- ";color:var(--ink-faint)}
+
+  .regmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2.4rem}
+  .regcard{padding:1.45rem;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+  .regcard.scope{background:var(--scope-wash);border-color:transparent}
+  .regcard.condition{background:var(--condition-wash);border-color:transparent}
+  .regcard.open{background:var(--open-wash);border-color:transparent}
+  .regcard .label{font-size:0.76rem;font-weight:850;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint)}
+  .regcard.scope .label,.regcard.scope h3{color:var(--scope)}
+  .regcard.condition .label,.regcard.condition h3{color:var(--condition)}
+  .regcard.open .label,.regcard.open h3{color:var(--open)}
+  .countries{margin-top:1rem;display:flex;flex-direction:column;gap:0.7rem}
+  .country{padding-top:0.75rem;border-top:1px solid color-mix(in oklch, var(--line), transparent 15%)}
+  .country b{font-weight:830;color:var(--ink)}
+  .country p{margin-top:0.18rem;color:var(--ink-soft);font-size:0.92rem;line-height:1.52}
+
+  .ladder{margin-top:2.4rem;border-top:1px solid var(--line)}
+  .level{display:grid;grid-template-columns:0.85fr 1.05fr 1.15fr;gap:22px;padding:1.15rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .level .name{font-weight:830;color:var(--ink)}
+  .level .use,.level .rule{font-size:0.95rem;color:var(--ink-soft)}
+  .pill{display:inline-flex;align-items:center;border-radius:999px;padding:0.16rem 0.55rem;font-size:0.74rem;font-weight:850;letter-spacing:0.04em;margin-bottom:0.35rem}
+  .pill.low{background:oklch(0.93 0.035 145);color:var(--safe)}
+  .pill.mid{background:oklch(0.94 0.04 72);color:var(--warn)}
+  .pill.high{background:oklch(0.94 0.035 24);color:var(--danger)}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:2.2rem}
+  .side{padding:1.45rem;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+  .side h3{margin-bottom:0.7rem}
+  .side ul{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+  .side li{color:var(--ink-soft);font-size:0.96rem;position:relative;padding-left:1.05rem;line-height:1.6}
+  .side li b{color:var(--ink)}
+  .side li::before{content:"";position:absolute;left:0;top:0.62rem;width:6px;height:6px;border-radius:50%;background:var(--ink-faint)}
+
+  .story{display:grid;grid-template-columns:0.8fr 1.1fr;gap:34px;margin-top:2.2rem;align-items:start}
+  .steps{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .num{font-size:0.8rem;font-weight:850;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+  .step b{font-weight:830}
+  .step p{margin-top:0.2rem;color:var(--ink-soft);font-size:0.95rem}
+  .speech{padding:1.55rem 1.65rem;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+  .speech .quote{font-size:1.14rem;line-height:1.55;font-weight:760;letter-spacing:-0.02em}
+  .speech p:not(.quote){margin-top:1rem;color:var(--ink-soft);font-size:0.96rem}
+
+  .source{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:2rem}
+  .sourcebox{padding:1.25rem 1.35rem;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+  .sourcebox b{font-weight:830}
+  .sourcebox p{margin-top:0.36rem;color:var(--ink-soft);font-size:0.94rem}
+
+  .close{text-align:center}
+  .close .big{font-size:clamp(1.35rem,3vw,2rem);font-weight:760;letter-spacing:-0.02em;line-height:1.45}
+  .close .note2{margin-top:1.2rem;color:var(--ink-faint);font-size:0.9rem;max-width:640px;margin-left:auto;margin-right:auto}
+  footer{padding:2.6rem 0 4.2rem;border-top:1px solid var(--line);color:var(--ink-faint);font-size:0.82rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.75s cubic-bezier(0.16,1,0.3,1),transform 0.75s cubic-bezier(0.16,1,0.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:920px){
+    .oldnew,.who,.position-grid,.trio,.questions,.regmap,.level,.compare,.story,.source{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="navwrap">
+    <span class="navbrand">AI시대 스마트관광법과 규제 · 토론 준비</span>
+    <div class="navlinks">
+      <a href="스마트관광_AI규제_토론아이디에이션_v4.html" class="active">아이디에이션</a>
+      <a href="AI규제_한미EU_상세.html">규제 상세</a>
+      <a href="스마트관광_AI규제_토론문.html">토론문</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker reveal">토론 아이디에이션 · 통합본</div>
+    <h1 class="reveal" style="margin-top:1.1rem">쟁점은 안전이 아니라,<br>사용의 경계입니다</h1>
+    <p class="sub reveal">AI를 안전하게 써야 한다는 말은 너무 당연합니다. 토론에서 생각이 드러나는 지점은 "어떤 범위까지 AI에 맡길 수 있는가", "그 전에 무엇을 갖춰야 하는가", "누구에게 어디까지 공개해야 하는가"입니다.</p>
+    <div class="meta reveal">
+      <span>AI시대 스마트관광법과 규제 · 2026.7.3</span><span class="dot"></span>
+      <span>발제 송도영 변호사 · 토론 장동원 대표</span><span class="dot"></span>
+      <span>그라운드케이 내부 검토용</span>
+    </div>
+  </div>
+</header>
+
+<!-- 방향: 진짜 질문 -->
+<section class="band">
+  <div class="wrap">
+    <div class="kicker reveal">토론의 진짜 질문</div>
+    <h2 class="reveal" style="margin-top:0.9rem">규제의 존재보다, 규제의 경계를 묻는다</h2>
+    <p class="body reveal">"AI가 규제 대상이냐 아니냐"는 너무 당연합니다. 다툴 가치가 있는 건 규제의 범위, 공개의 정도, 현장 적용의 조건입니다.</p>
+    <div class="oldnew">
+      <div class="note old reveal"><b>약한 이야기</b><p>AI를 안전하게 써야 한다. 법보다 먼저 브레이크를 만들어야 한다.</p></div>
+      <div class="note new reveal"><b>강한 이야기</b><p>AI를 어디까지 허용해야 하나. 허용하려면 무엇을 증명해야 하나. 이용자와 정부에 어디까지 열어야 하나.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 우리는 당사자 + 입장 -->
+<section>
+  <div class="wide">
+    <div class="kicker reveal">우리는 이 질문의 당사자</div>
+    <h2 class="reveal" style="margin-top:0.9rem">AI를 직접 솔루션에 적용하는 사업자</h2>
+    <p class="body reveal" style="max-width:700px">법률가와 연구자가 제도적 관점을 제시한다면, 그라운드케이는 배차·응대·콘텐츠에 AI를 <span class="em">실제로 적용하는 이용사업자</span>로서 운영 현장의 관점을 보탤 수 있습니다. 같은 스마트관광이라도 예약·유통형과 의전·수송형은 마주하는 AI 쟁점이 다릅니다.</p>
+    <div class="who">
+      <div class="col them reveal">
+        <div class="lab">예약·유통형 스마트관광</div>
+        <div class="nm">여행 '정보'를 중개</div>
+        <div class="tx">티켓·투어·액티비티를 <b>예약·유통</b>하는 플랫폼형. AI를 주로 추천·예약·검색에 활용합니다.</div>
+      </div>
+      <div class="col us reveal">
+        <div class="lab">의전·수송형 스마트관광 · 그라운드케이</div>
+        <div class="nm">사람의 '이동'을 책임짐</div>
+        <div class="tx">외국 VIP를 직접 의전·수송하며, 그 데이터로 <b>배차·경로·일정을 결정</b>합니다. 사람의 이동에 직접 닿는 영역입니다.</div>
+      </div>
+    </div>
+    <div class="position reveal">
+      <div class="kicker">그라운드케이의 입장</div>
+      <p class="stance" style="margin-top:0.75rem">AI 활용은 막을 일이 아니라 <b>조건을 갖춰 열어야 할 일</b>입니다. 다만 사람의 이동, 외국인 데이터, 자동화된 결정에 닿는 순간에는 단계별 기준이 필요합니다.</p>
+      <div class="position-grid">
+        <div class="position-item"><b>혁신은 열어둔다</b><p>다국어 응대, 배차 효율화, 현장 대응 속도 개선처럼 관광 경쟁력을 높이는 AI 활용은 적극적으로 가능해야 합니다.</p></div>
+        <div class="position-item"><b>위험은 단계별로 본다</b><p>상담 보조와 차량 배차, 자율주행, AI 결제는 같은 위험이 아닙니다. 쓰임의 무게에 따라 의무가 달라져야 합니다.</p></div>
+        <div class="position-item"><b>책임은 설명 가능해야 한다</b><p>고객과 협력사, 규제기관이 확인할 수 있는 고지, 기록, 이의제기, 수동 전환 기준이 있어야 합니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3국 균형점 캐릭터 -->
+<section class="band">
+  <div class="wide">
+    <div class="kicker reveal">배경 · 세 나라는 균형점이 다르다</div>
+    <h2 class="reveal" style="margin-top:0.9rem">안전이냐 혁신이냐, 기우는 방향이 다릅니다</h2>
+    <div class="trio">
+      <div class="nat eu reveal"><div class="fl">🇪🇺</div><div class="nm">유럽 (EU)</div><div class="tilt">→ 안전으로 기움</div><div class="tx">위험하면 시장에 내놓기 전에 검사. 위험 등급으로 허용 범위를 미리 그음.</div></div>
+      <div class="nat us reveal"><div class="fl">🇺🇸</div><div class="nm">미국</div><div class="tilt">→ 혁신으로 기움</div><div class="tx">일단 자유롭게, 거짓·기만·차별이 발생하면 FTC·소송으로 사후 처벌.</div></div>
+      <div class="nat kr reveal"><div class="fl">🇰🇷</div><div class="nm">한국</div><div class="tilt">→ 진흥 + 점진</div><div class="tx">산업부터 키우되 고영향 분야만 골라 규제. 균형을 찾는 중.</div></div>
+    </div>
+    <p class="body reveal">같은 AI라도 손님의 국적·거주지, 서비스 제공지, 데이터 처리 경로에 따라 무게가 달라집니다. <span class="em">외국 VIP를 모시는 우리는 이 셋을 동시에 상대</span>합니다. 아래 세 논점은 이 세 체계와 각각 연결됩니다.</p>
+  </div>
+</section>
+
+<!-- 세 논점 (후보) -->
+<section>
+  <div class="wide">
+    <div class="kicker reveal">아이디에이션 · 세 논점</div>
+    <h2 class="reveal" style="margin-top:0.9rem">세 논점은 모두 질문형 — 고르거나, 다 쓰거나</h2>
+    <p class="body reveal">토론문은 정답을 선언하기보다, 현장에서 부딪히는 경계선을 보여주고 법·정책이 답해야 할 질문을 남기는 편이 좋습니다.</p>
+
+    <div class="questions">
+      <article class="qcard scope reveal">
+        <div><div class="tag">논점 1 · 사용 범위</div><h3 style="margin-top:0.35rem">AI에게 어디까지 맡길 수 있나</h3></div>
+        <p class="one">"추천과 자동 배차, 실시간 경로 변경, 자율주행, 에이전틱 결제는 같은 AI 활용이 아닙니다."</p>
+        <div class="block"><div class="bt">핵심 생각</div><p>규제는 AI 사용 여부가 아니라 AI가 개입하는 결정의 무게에 따라 달라져야 합니다. 정보 보조와 물리적 이동 통제는 다른 층위입니다.</p></div>
+        <div class="block gk"><div class="bt">🟢 그라운드케이의 운영 방향</div><p>AI 자동응답을 4단계(관찰→승인 후 발송→조건부→전면)로 나누는 방식을 검토합니다. "어디까지 맡길지"를 단계로 보는 관점입니다.</p></div>
+        <div class="block"><div class="bt">던질 질문</div><p>관광 모빌리티에서 AI가 의사결정에 관여할 때, 어느 단계부터 고영향 AI 또는 별도 관리 대상이 되어야 하나요?</p></div>
+        <div class="block"><div class="bt">3국 연결</div><p>EU는 위험 등급, 미국은 사후 책임, 한국은 고영향 AI 경계로 이 질문을 다르게 봅니다.</p></div>
+      </article>
+
+      <article class="qcard condition reveal">
+        <div><div class="tag">논점 2 · 사용 조건</div><h3 style="margin-top:0.35rem">쓰려면 무엇을 먼저 갖춰야 하나</h3></div>
+        <p class="one">"AI를 막자는 게 아니라, 쓸 수 있으려면 어떤 안전장치가 먼저 있어야 하는지의 문제입니다."</p>
+        <div class="block"><div class="bt">핵심 생각</div><p>현장 사업자에게 필요한 건 추상적 윤리 원칙보다 작동 가능한 체크리스트입니다. 사람 검토·기록·이의제기·복구 절차가 있어야 합니다.</p></div>
+        <div class="block gk"><div class="bt">🟢 그라운드케이의 운영 원칙</div><p>AI 답변은 사람 검토를 거치고 결정을 기록·추적하는 방향을 지향합니다. "조건을 갖춘 뒤 연다"는 관점입니다.</p></div>
+        <div class="block"><div class="bt">던질 질문</div><p>관광 AI에 업종별 최소 안전장치를 정한다면, 법은 무엇을 의무로 두고 무엇을 자율 기준으로 남겨야 할까요?</p></div>
+        <div class="block"><div class="bt">3국 연결</div><p>EU는 사전 적합성·문서화, 미국은 사고 후 입증, 한국은 진흥 속 신뢰 의무를 중시합니다.</p></div>
+      </article>
+
+      <article class="qcard open reveal">
+        <div><div class="tag">논점 3 · 공개 범위</div><h3 style="margin-top:0.35rem">어디까지 설명하고 열어야 하나</h3></div>
+        <p class="one">"투명성도 무조건 많이 공개하면 좋은 게 아니라, 고객의 알 권리와 운영 보안 사이에 경계가 필요합니다."</p>
+        <div class="block"><div class="bt">핵심 생각</div><p>이용자는 AI 개입 사실, 중요한 결정의 이유, 이의제기 방법은 알아야 합니다. 그러나 세부 알고리즘과 운영 노하우 전체를 공개할 수는 없습니다.</p></div>
+        <div class="block gk"><div class="bt">🟢 그라운드케이의 검토 방향</div><p>AI 사용 고지·감사 가능한 로그 체계를 갖추는 방향이 필요합니다. 다만 배차 로직 전체를 여는 건 보안·악용 위험이 있습니다.</p></div>
+        <div class="block"><div class="bt">던질 질문</div><p>스마트관광 AI에서 이용자에게 공개해야 할 것은 'AI 사용 사실'인가, '결정 이유'인가, '검증 가능한 기록'인가요?</p></div>
+        <div class="block"><div class="bt">3국 연결</div><p>EU는 설명·권리 보장, 미국은 기만·불공정 규율, 한국은 자동화 결정 설명·재검토권과 연결됩니다.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 한·미·EU 연결 -->
+<section class="band">
+  <div class="wide">
+    <div class="kicker reveal">한·미·EU 연결</div>
+    <h2 class="reveal" style="margin-top:0.9rem">같은 질문에 세 나라가 다르게 답합니다</h2>
+    <p class="body reveal">법 이름을 많이 말하는 게 아니라, 각 체계가 어떤 기준으로 AI 활용을 판단하는지 보여주는 게 핵심입니다.</p>
+    <div class="regmap">
+      <article class="regcard scope reveal">
+        <div class="label">논점 1 · 사용 범위</div><h3 style="margin-top:0.35rem">어디부터 규제 대상인가</h3>
+        <div class="countries">
+          <div class="country"><b>EU</b><p>AI Act는 위험 기반. 추천·안내와 자율주행·교통안전은 같은 층위가 아니며, 고위험으로 갈수록 사전 관리가 강해집니다.</p></div>
+          <div class="country"><b>미국</b><p>포괄 규제보다 FTC·주법·소송 중심. "어디부터 금지"보다 사고·기만·차별·생체정보 침해가 발생했을 때 강하게 문제 삼습니다.</p></div>
+          <div class="country"><b>한국</b><p>AI기본법은 '교통수단·체계 운영'을 고영향으로 봅니다. 관광 셔틀 자동 배차가 어디까지 이 경계에 들어가는지가 질문입니다.</p></div>
+        </div>
+      </article>
+      <article class="regcard condition reveal">
+        <div class="label">논점 2 · 사용 조건</div><h3 style="margin-top:0.35rem">쓰려면 무엇을 증명해야 하나</h3>
+        <div class="countries">
+          <div class="country"><b>EU</b><p>사전 위험관리·문서화·인적 감독·품질관리 등 출시 전 준비를 중시. 조건을 못 갖추면 시장 진입 자체가 어렵습니다.</p></div>
+          <div class="country"><b>미국</b><p>사전 허가보다 사후 입증. 사고 시 합리적 절차·고지·차별 방지·소비자 보호를 했는지가 방어 논리가 됩니다.</p></div>
+          <div class="country"><b>한국</b><p>진흥 친화적이지만 고영향·개인정보 영역에선 설명·재검토·안전성 확보가 요구됩니다. 업종별 체크리스트 부재가 현장 빈틈입니다.</p></div>
+        </div>
+      </article>
+      <article class="regcard open reveal">
+        <div class="label">논점 3 · 공개 범위</div><h3 style="margin-top:0.35rem">누구에게 어디까지 열어야 하나</h3>
+        <div class="countries">
+          <div class="country"><b>EU</b><p>GDPR과 AI Act의 결합으로 이용자 권리·자동화 결정·고위험 정보 제공이 강하게 연결됩니다. 설명·감사 가능성이 중요합니다.</p></div>
+          <div class="country"><b>미국</b><p>핵심은 속였는가·불공정했는가. AI 사용을 숨기거나 불리한 결정을 설명 없이 적용하면 FTC·소송 리스크가 커집니다.</p></div>
+          <div class="country"><b>한국</b><p>개인정보보호법상 자동화 결정 거부·설명·재검토권과 연결. 영업비밀과 고객 설명 사이 경계는 더 구체화가 필요합니다.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 사용 단계별 규제 감도 (핵심) -->
+<section>
+  <div class="wide">
+    <div class="kicker reveal">사용 단계별 규제 감도</div>
+    <h2 class="reveal" style="margin-top:0.9rem">AI 활용은 한 덩어리가 아닙니다</h2>
+    <p class="body reveal">좋은 출발점은 "AI를 쓸 것이냐 말 것이냐"가 아니라 "어떤 결정까지 AI에 맡길 것이냐"입니다. 단계가 올라갈수록 필요한 규제·공개 수준도 달라져야 합니다. <span class="em">그라운드케이도 이 단계 관점을 운영에 반영하는 방향입니다(상담 자동화는 열고, 위험 결정은 사람 검토).</span></p>
+    <div class="ladder reveal">
+      <div class="level"><div class="name"><span class="pill low">낮음</span><br>상담·문서 보조</div><div class="use">FAQ 답변 초안, 예약 안내 문구, 내부 보고서 요약.</div><div class="rule">사람 검토와 AI 사용 고지가 핵심. 신체 안전보다 정보 정확성 책임이 중심입니다.</div></div>
+      <div class="level"><div class="name"><span class="pill mid">중간</span><br>추천·가격·일정 제안</div><div class="use">이동 옵션 추천, 견적 산출, 예상 도착 시간, 동적 가격.</div><div class="rule">차별·불이익·설명 가능성이 쟁점. 고객이 이의를 제기하거나 대안을 고를 수 있어야 합니다.</div></div>
+      <div class="level"><div class="name"><span class="pill high">높음</span><br>배차·동선 운영</div><div class="use">차량·기사 자동 배정, 실시간 경로 변경, VIP 동선 우선순위.</div><div class="rule">교통체계 운영과 닿는 순간 고영향 논점이 생깁니다. 로그·수동 개입·책임자 지정이 필요합니다.</div></div>
+      <div class="level"><div class="name"><span class="pill high">매우 높음</span><br>자율주행·에이전틱 결제</div><div class="use">AI가 차량 운행·예약·결제·계약 변경을 사람 승인 없이 수행.</div><div class="rule">현행 법체계가 가장 불안정한 영역. 허용 범위·사고 책임·사전 승인 기준을 별도 논의해야 합니다.</div></div>
+    </div>
+    <p class="body reveal" style="font-size:0.92rem;color:var(--ink-faint)">※ '높음/매우 높음' 단계(배차·자율주행·에이전틱)를 실제로 어디까지 운영하는지는 내부 확인 후 사용 — 현실과 어긋나지 않게.</p>
+  </div>
+</section>
+
+<!-- 토론의 균형 -->
+<section class="band">
+  <div class="wide">
+    <div class="kicker reveal">토론의 균형</div>
+    <h2 class="reveal" style="margin-top:0.9rem">규제는 강할수록 좋은 것도, 약할수록 좋은 것도 아닙니다</h2>
+    <div class="compare">
+      <div class="side reveal">
+        <h3>규제가 너무 약하면</h3>
+        <ul>
+          <li><b>고객 신뢰가 약해집니다.</b> AI가 어떤 기준으로 배차·가격·동선을 정했는지 알 수 없습니다.</li>
+          <li><b>사고 책임이 흐려집니다.</b> 사업자·AI 공급사·기사·고객 사이 책임 경계가 불명확해집니다.</li>
+          <li><b>좋은 사업자도 손해를 봅니다.</b> 최소 기준이 없으면 무리한 자동화를 하는 사업자와 같은 시장에서 경쟁해야 합니다.</li>
+        </ul>
+      </div>
+      <div class="side reveal">
+        <h3>규제가 너무 강하면</h3>
+        <ul>
+          <li><b>현장 적용이 늦어집니다.</b> 작은 사업자는 법무·보안·문서 비용을 감당하기 어렵습니다.</li>
+          <li><b>서비스 개선이 막힙니다.</b> 배차 효율화·장애 대응·다국어 지원 같은 낮은 위험 활용까지 위축됩니다.</li>
+          <li><b>한국 관광의 실험 속도가 떨어집니다.</b> 글로벌 행사·외국인 수송에 필요한 빠른 운영 혁신이 어려워집니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 추천 스토리라인 -->
+<section>
+  <div class="wide">
+    <div class="kicker reveal">추천 스토리라인</div>
+    <h2 class="reveal" style="margin-top:0.9rem">이 흐름이면 토론문이 질문을 품습니다</h2>
+    <div class="story">
+      <div class="steps reveal">
+        <div class="step"><div class="num">01</div><div><b>입장을 먼저 밝힙니다</b><p>AI 활용은 막을 일이 아니라 조건을 갖춰 열어야 할 일이라는 균형 잡힌 관점에서 출발합니다.</p></div></div>
+        <div class="step"><div class="num">02</div><div><b>우리가 당사자임을 짚습니다</b><p>AI를 직접 적용하는 이용사업자로서, 예약 중개와 달리 사람의 이동에 닿는 결정을 한다는 점을 분명히 합니다.</p></div></div>
+        <div class="step"><div class="num">03</div><div><b>AI 활용을 단계로 나눕니다</b><p>상담 보조와 자동 배차, 자율 운행을 같은 규제 대상으로 볼 수 없다는 문제의식을 던집니다.</p></div></div>
+        <div class="step"><div class="num">04</div><div><b>3국이 다르게 답한다는 점을 붙입니다</b><p>EU는 사전 위험관리, 미국은 사후 책임, 한국은 고영향과 진흥의 균형으로 접근한다는 차이를 보여줍니다.</p></div></div>
+        <div class="step"><div class="num">05</div><div><b>허용 조건·공개 범위를 묻고 가이드로 닫습니다</b><p>금지보다 중요한 건 허용을 위한 전제조건. 관광·모빌리티 AI에 맞는 단계별 업종 기준이 필요하다고 제안합니다.</p></div></div>
+      </div>
+      <div class="speech reveal">
+        <p class="quote">"그라운드케이의 입장은 AI 활용을 막자는 게 아닙니다. 관광 현장의 경쟁력을 위해 AI는 적극적으로 열어야 합니다. 다만 상담 보조와 차량 배차, 자율셔틀, AI 결제는 같은 위험이 아닙니다. EU처럼 사전에 위험을 등급화할지, 미국처럼 사고·기만이 발생했을 때 책임을 물을지, 한국처럼 진흥을 열어두되 고영향에 신뢰 의무를 붙일지에 따라 답이 달라집니다. 그래서 관광 AI에는 사용 범위, 사용 조건, 공개 범위를 나눈 업종별 기준이 필요합니다."</p>
+        <p>이 문장은 찬반이 아니라 경계 설정의 문제를 던집니다. 가장 자연스럽게 이어질 질문은 "그 기준을 누가, 어느 법에서, 어떤 업종 단위로 정할 것인가"입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 현장 사례 재료 -->
+<section class="band">
+  <div class="wide">
+    <div class="kicker reveal">추상론을 피할 현장 재료</div>
+    <h2 class="reveal" style="margin-top:0.9rem">이 세 가지를 붙이면 토론이 땅에 닿습니다</h2>
+    <div class="source">
+      <div class="sourcebox reveal"><b>자동 배차</b><p>고객 위치·차량 상태·기사 배정·도착 시간을 AI 또는 알고리즘이 판단할 때, 고객은 거부하거나 설명을 요구할 수 있어야 하는가.</p></div>
+      <div class="sourcebox reveal"><b>외국인 데이터</b><p>해외 결제·해외 연락처·이동 동선·여권성 정보가 함께 처리될 때, 어느 국가 기준으로 고지·동의·보관을 설계해야 하는가.</p></div>
+      <div class="sourcebox reveal"><b>에이전틱 AI</b><p>AI가 예약·변경·결제까지 수행한다면, 계약·취소·오결제 책임은 누구에게 귀속되는가.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 마무리 -->
+<section class="close band">
+  <div class="wrap">
+    <p class="big reveal">그라운드케이의 입장은<br>"AI는 열되, 위험 단계에 맞게 조건을 붙이자"입니다.</p>
+    <p class="body reveal">따라서 최종 토론문은 사용 범위, 사용 조건, 공개 범위를 중심으로 잡는 것이 가장 자연스럽습니다.</p>
+    <p class="note2 reveal">규제 사실은 Claude·GPT·Gemini 3개 리서치 교차검증. 그라운드케이 현장 재료(AX TF 4단계·검토/추적, 배차 운영 수준 등)는 조사 기반이라 내부 확인 후 사용 필요. 일부 수치(한국 과징금 상향·EU 고위험 시행 시점)는 변동 중이라 단정 금지.</p>
+    <p class="note2 reveal" style="margin-top:1.5rem"><a href="AI규제_한미EU_상세.html" style="color:var(--scope);font-weight:830;text-decoration:none">📄 함께 보기 — 한·미·EU 규제 상세 레퍼런스 →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>스마트관광 AI 규제 토론 아이디에이션 v4 (통합)</span>
+    <span>GroundK · AX TF 내부 검토용</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{ if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); } });
+  },{threshold:0.1, rootMargin:"0px 0px -7% 0px"});
+  document.querySelectorAll(".reveal").forEach((el)=>io.observe(el));
+  document.querySelectorAll(".oldnew,.who,.position-grid,.trio,.questions,.regmap,.compare,.source").forEach((group)=>{
+    [...group.children].forEach((child,idx)=>{ if(child.classList.contains("reveal")) child.style.transitionDelay = `${idx * 60}ms`; });
+  });
+</script>
+</body>
+</html>
