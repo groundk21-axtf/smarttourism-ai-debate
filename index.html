@@ -104,6 +104,16 @@
   .qcard h3{margin-top:.45rem;font-size:1.02rem}
   .qcard p{margin-top:.5rem;color:var(--ink-soft);font-size:.95rem;line-height:1.6}
   @media(max-width:680px){.trio,.qgrid{grid-template-columns:1fr}}
+  /* 모바일 패딩 축소 — 카드 안팎 여백 슬림화 */
+  @media(max-width:560px){
+    .wrap,.wide{padding:0 16px}
+    .navwrap{padding:.7rem 16px}
+    .doc{padding:1.2rem 1.1rem}
+    .qbox{padding:.8rem .9rem}
+    .pt,.qcard,.tip{padding:1.1rem 1.05rem}
+    .concept{padding:1.3rem 1.15rem}
+    .punch{padding:.85rem 1rem}
+  }
 
   /* 발표 팁 */
   .tips{display:flex;flex-direction:column;gap:.7rem;margin-top:1.6rem}
